@@ -183,6 +183,10 @@ namespace OneBlink.SDK.Model
         {
             get; set;
         }
+        public string productName
+        {
+            get; set;
+        }
         public string customerReference
         {
             get; set;

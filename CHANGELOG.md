@@ -5,6 +5,10 @@
 ### Added
 
 - `paymentStepEmailTemplateId` to `FormApprovalConfiguration` model
+- `FormSubmissionEvent.CreateStripeSubmissionEvent()`
+- `productName` to `FormSubmissionEventConfiguration`
+- Stripe payment properties (`integrationEnvironmentId`, `checkoutSessionId`, `checkoutSession`) to `PaymentTransaction`
+- `StripeCheckoutSession`, `StripePaymentIntent`, `StripeCharge`, `StripePaymentMethodDetails`, `StripeCardDetails` and `StripeCustomerDetails` models
 
 ## [13.2.0] - 2026-11-19
 

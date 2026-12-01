@@ -415,6 +415,123 @@ namespace OneBlink.SDK.Tests
         }
 
         [Fact]
+        public void CanDeserializeStripeApprovalStepPaymentEvent()
+        {
+            string json = @"{
+                ""type"": ""STRIPE"",
+                ""configuration"": {
+                    ""amountType"": ""NUMBER"",
+                    ""paymentAmount"": 25,
+                    ""environmentId"": ""88888888-8888-8888-8888-888888888888"",
+                    ""productName"": ""Permit""
+                }
+            }";
+            var stripe = JsonConvert.DeserializeObject<FormApprovalStepPaymentEvent>(json);
+            Assert.Equal("STRIPE", stripe.type);
+            Assert.Equal(Guid.Parse("88888888-8888-8888-8888-888888888888"), stripe.configuration.environmentId);
+            Assert.Equal("Permit", stripe.configuration.productName);
+            Assert.Equal(25, stripe.configuration.paymentAmount);
+        }
+
+        [Fact]
+        public void CreateStripeSubmissionEventSetsConfiguration()
+        {
+            var environmentId = Guid.Parse("88888888-8888-8888-8888-888888888888");
+            var stripe = FormSubmissionEvent.CreateStripeSubmissionEvent("amount-element", environmentId, "Permit", "Pay");
+            Assert.Equal("STRIPE", stripe.type);
+            Assert.Equal("Pay", stripe.label);
+            Assert.Equal("amount-element", stripe.configuration.elementId);
+            Assert.Equal(environmentId, stripe.configuration.environmentId);
+            Assert.Equal("Permit", stripe.configuration.productName);
+        }
+
+        [Fact]
+        public void CanDeserializeStripeFormSubmissionPayment()
+        {
+            string json = @"{
+                ""type"": ""STRIPE"",
+                ""submissionId"": ""7145544d-853a-47e8-873c-1e849698e414"",
+                ""formId"": 123,
+                ""status"": ""SUCCEEDED"",
+                ""paymentTransaction"": {
+                    ""redirectUrl"": ""https://example.test/return"",
+                    ""integrationEnvironmentId"": ""88888888-8888-8888-8888-888888888888"",
+                    ""checkoutSessionId"": ""cs_test_123"",
+                    ""checkoutSession"": {
+                        ""id"": ""cs_test_123"",
+                        ""object"": ""checkout.session"",
+                        ""client_reference_id"": ""7145544d-853a-47e8-873c-1e849698e414"",
+                        ""amount_total"": 2500,
+                        ""currency"": ""aud"",
+                        ""created"": 1764547200,
+                        ""customer_details"": {
+                            ""email"": ""customer@example.test"",
+                            ""name"": ""Customer""
+                        },
+                        ""livemode"": false,
+                        ""payment_status"": ""paid"",
+                        ""status"": ""complete"",
+                        ""payment_intent"": {
+                            ""id"": ""pi_123"",
+                            ""object"": ""payment_intent"",
+                            ""amount_received"": 2500,
+                            ""created"": 1764547200,
+                            ""status"": ""succeeded"",
+                            ""latest_charge"": {
+                                ""id"": ""ch_123"",
+                                ""object"": ""charge"",
+                                ""amount"": 2500,
+                                ""created"": 1764547201,
+                                ""status"": ""succeeded"",
+                                ""receipt_number"": ""1234-5678"",
+                                ""payment_method_details"": {
+                                    ""type"": ""card"",
+                                    ""card"": {
+                                        ""brand"": ""visa"",
+                                        ""last4"": ""4242""
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }";
+
+            var payment = JsonConvert.DeserializeObject<FormSubmissionPayment>(json);
+
+            Assert.Equal("STRIPE", payment.type);
+            Assert.Equal("SUCCEEDED", payment.status);
+            Assert.Equal("https://example.test/return", payment.paymentTransaction.redirectUrl);
+            Assert.Equal("88888888-8888-8888-8888-888888888888", payment.paymentTransaction.integrationEnvironmentId);
+            Assert.Equal("cs_test_123", payment.paymentTransaction.checkoutSessionId);
+
+            var checkoutSession = payment.paymentTransaction.checkoutSession;
+            Assert.Equal("cs_test_123", checkoutSession.id);
+            Assert.Equal("checkout.session", checkoutSession.@object);
+            Assert.Equal("7145544d-853a-47e8-873c-1e849698e414", checkoutSession.clientReferenceId);
+            Assert.Equal(2500, checkoutSession.amountTotal);
+            Assert.Equal("aud", checkoutSession.currency);
+            Assert.Equal(1764547200, checkoutSession.created);
+            Assert.Equal("customer@example.test", checkoutSession.customerDetails.email);
+            Assert.False(checkoutSession.livemode);
+            Assert.Equal("paid", checkoutSession.paymentStatus);
+            Assert.Equal("complete", checkoutSession.status);
+
+            var paymentIntent = checkoutSession.paymentIntent;
+            Assert.Equal("pi_123", paymentIntent.id);
+            Assert.Equal(2500, paymentIntent.amountReceived);
+            Assert.Equal("succeeded", paymentIntent.status);
+
+            var charge = paymentIntent.latestCharge;
+            Assert.Equal("ch_123", charge.id);
+            Assert.Equal(2500, charge.amount);
+            Assert.Equal("1234-5678", charge.receiptNumber);
+            Assert.Equal("card", charge.paymentMethodDetails.type);
+            Assert.Equal("visa", charge.paymentMethodDetails.card.brand);
+            Assert.Equal("4242", charge.paymentMethodDetails.card.last4);
+        }
+
+        [Fact]
         public void CanDeserializeCPPayV2FormSubmissionPayment()
         {
             string json = @"{

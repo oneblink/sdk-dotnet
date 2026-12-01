@@ -77,6 +77,19 @@ namespace OneBlink.SDK.Model
             return govPay;
         }
 
+        public static FormSubmissionEvent CreateStripeSubmissionEvent(string elementId, Guid environmentId, string productName, string label = null)
+        {
+            FormSubmissionEventConfiguration fseconfig = new FormSubmissionEventConfiguration();
+            fseconfig.elementId = elementId;
+            fseconfig.environmentId = environmentId;
+            fseconfig.productName = productName;
+            FormSubmissionEvent stripe = new FormSubmissionEvent();
+            stripe.type = "STRIPE";
+            stripe.configuration = fseconfig;
+            stripe.label = label;
+            return stripe;
+        }
+
         public static FormSubmissionEvent CreateTrimSubmissionEvent(Guid environmentId,
             string recordTitle,
             FormSubmissionEventTrimUriOption container,
