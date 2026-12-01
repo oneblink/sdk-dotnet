@@ -369,5 +369,22 @@ namespace OneBlink.SDK.Model
         }
 
         #endregion
+
+        #region Stripe
+
+        public string integrationEnvironmentId
+        {
+            get; set;
+        }
+        public string checkoutSessionId
+        {
+            get; set;
+        }
+        public StripeCheckoutSession checkoutSession
+        {
+            get; set;
+        }
+
+        #endregion
     }
 }
