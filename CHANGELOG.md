@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [13.2.1] - 2026-12-02
+
 ### Added
 
 - `paymentStepEmailTemplateId` to `FormApprovalConfiguration` model
