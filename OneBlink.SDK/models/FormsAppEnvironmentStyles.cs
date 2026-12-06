@@ -6,11 +6,31 @@ namespace OneBlink.SDK.Model
         {
             get; set;
         }
+        public string logoAltText
+        {
+            get; set;
+        }
+        public FormsAppEnvironmentLogoDimensions logoDimensions
+        {
+            get; set;
+        }
         public FormsListStylesButtons buttons
         {
             get; set;
         }
         public FormsAppEnvironmentValidationIcon validationIcon
+        {
+            get; set;
+        }
+    }
+
+    public class FormsAppEnvironmentLogoDimensions
+    {
+        public int width
+        {
+            get; set;
+        }
+        public int height
         {
             get; set;
         }

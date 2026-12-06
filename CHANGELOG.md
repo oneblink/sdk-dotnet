@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- `logoAltText` and `logoDimensions` to `FormsAppEnvironmentStyles` model
+
 ## [13.2.1] - 2026-12-02
 
 ### Added
