@@ -517,6 +517,10 @@ namespace OneBlink.SDK.Model
         {
             get; set;
         }
+        public bool? isArchived
+        {
+            get; set;
+        }
     }
 
     public class FormSubmissionSearchResult : SearchResult

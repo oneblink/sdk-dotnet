@@ -283,7 +283,7 @@ Results will be restricted to forms that have been assigned to the Key.
 
 Submission Data: _Read Only_
 
-## `SearchSubmissions(long formId, DateTime submissionDateFrom, DateTime submissionDateTo, int limit, int offset, bool? isValid, string submissionTitle`
+## `SearchSubmissions(long formId, DateTime submissionDateFrom, DateTime submissionDateTo, int limit, int offset, bool? isValid, string submissionTitle, bool? isArchived)`
 
 Search for details on submissions for a particular formId with various criteria
 Then use the information to fetch the actual submission data, if it is still available.
@@ -299,11 +299,10 @@ DateTime submissionDateFrom = DateTime.Now.Subtract(week);
 int limit = 100;
 int offset = 0;
 Boolean isValid = true;
-string submissiontTitle = "Smith";
+string submissionTitle = "Smith";
+bool? isArchived = false;
 
-
-
-OneBlink.SDK.Model.FormSubmissionSearchResult response = await formsClient.SearchSubmissions(formId, submissionDateFrom, submissionDateTo, limit, offset, isValid, submissionTitle);
+OneBlink.SDK.Model.FormSubmissionSearchResult response = await formsClient.SearchSubmissions(formId, submissionDateFrom, submissionDateTo, limit, offset, isValid, submissionTitle, isArchived);
 ```
 
 ### Parameters
@@ -317,6 +316,7 @@ OneBlink.SDK.Model.FormSubmissionSearchResult response = await formsClient.Searc
 | `offset`             | no       | `int`       | Offset the results returned by the value specified. Can be used with `limit` to enforce pagination.                              |
 | `isValid`            | no       | `bool?`     | Determines if only valid submission (did not fail server side validation) or invalid(failed server side validation) are returned |
 | `submissionTitle`    | no       | `string`    | Will only return results that contain a submissionTitle with the specified value                                                 |
+| `isArchived`         | no       | `bool?`     | Determines if only archived submissions (`true`) or unarchived submissions (`false`) are returned. Omit to return both.          |
 
 ### Throws
 

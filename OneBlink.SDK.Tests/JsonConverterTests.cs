@@ -280,6 +280,7 @@ namespace OneBlink.SDK.Tests
                 ""formSubmissionMeta"": {
                     ""submissionId"": ""submission-id"",
                     ""formId"": 123,
+                    ""isArchived"": true,
                     ""lastEdit"": {
                         ""id"": ""edit-id"",
                         ""submissionId"": ""submission-id"",
@@ -328,6 +329,7 @@ namespace OneBlink.SDK.Tests
 
             var response = JsonConvert.DeserializeObject<FormSubmissionMetadataResponse>(json);
 
+            Assert.True(response.formSubmissionMeta.isArchived);
             Assert.Equal("edited-version-id", response.formSubmissionMeta.lastEdit.s3ObjectVersionId);
             Assert.Equal("approval-form-submission-id", response.formSubmissionMeta.lastEdit.context.approvalFormSubmissionId);
             Assert.Single(response.formSubmissionMetaEdits);

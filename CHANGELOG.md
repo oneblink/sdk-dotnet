@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- `isArchived` property to `FormSubmissionMetadata`
+- `isArchived` search parameter to `FormsClient.SearchSubmissions()`
+
 ## [13.3.0] - 2026-12-08
 
 ### Added
