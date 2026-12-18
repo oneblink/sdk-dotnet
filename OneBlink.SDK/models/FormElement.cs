@@ -448,6 +448,10 @@ namespace OneBlink.SDK.Model
         {
             get; set;
         }
+        public int? columnSpan
+        {
+            get; set;
+        }
         public string webMapId
         {
             get; set;
