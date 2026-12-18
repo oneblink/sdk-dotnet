@@ -76,6 +76,14 @@ namespace OneBlink.SDK.Model
         {
             get; set;
         }
+        public string key
+        {
+            get; set;
+        }
+        public string approvalStepLabel
+        {
+            get; set;
+        }
     }
     //Kept here for backwards compatibility, remove with next breaking change.
     public class FormSubmissionEventCivicaElementMapping : FormSubmissionEventConfigurationMapping
