@@ -6,6 +6,7 @@
 
 - `isArchived` property to `FormSubmissionMetadata`
 - `isArchived` search parameter to `FormsClient.SearchSubmissions()`
+- `key` and `approvalStepLabel` to `FormSubmissionEventConfigurationMapping`
 
 ## [13.3.0] - 2026-12-08
 
