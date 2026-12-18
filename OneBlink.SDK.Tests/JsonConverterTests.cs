@@ -138,6 +138,7 @@ namespace OneBlink.SDK.Tests
                 ""autocompleteAttributes"": [""street-address""],
                 ""includeTimestampWatermark"": true,
                 ""hideImagePreview"": true,
+                ""columnSpan"": 6,
                 ""layout"": ""MULTIPLE_ADD_BUTTONS"",
                 ""reverseGeocoding"": {
                     ""formattedAddressElementId"": ""address-element-id"",
@@ -161,6 +162,7 @@ namespace OneBlink.SDK.Tests
             Assert.Single(element.autocompleteAttributes);
             Assert.True(element.includeTimestampWatermark);
             Assert.True(element.hideImagePreview);
+            Assert.Equal(6, element.columnSpan);
             Assert.Equal("MULTIPLE_ADD_BUTTONS", element.layout);
             Assert.Equal("address-element-id", element.reverseGeocoding.formattedAddressElementId);
             Assert.Equal("GEOSCAPE", element.reverseGeocoding.integrationType);
